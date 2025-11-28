@@ -12,10 +12,39 @@
         }
         
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fb;
             min-height: 100vh;
             padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            width: 360px;
+            height: 360px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            filter: grayscale(0.1) contrast(1.1);
+            box-shadow: 0 25px 60px rgba(23, 32, 60, 0.2);
+            border-radius: 40px;
+        }
+        
+        body::before {
+            top: 40px;
+            left: -80px;
+            background-image: url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=80');
+        }
+        
+        body::after {
+            bottom: 40px;
+            right: -80px;
+            background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80');
         }
         
         .page {
@@ -37,19 +66,235 @@
         }
         
         .header {
-            text-align: center;
             margin-bottom: 30px;
         }
         
-        .header h1 {
-            color: #333;
-            font-size: 32px;
+        .hero-banner {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 25px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #233755, #304f79);
+            color: #fff;
+            box-shadow: 0 15px 35px rgba(16, 34, 64, 0.25);
+        }
+        
+        .hero-text h1 {
+            font-size: 34px;
             margin-bottom: 10px;
         }
         
-        .header p {
-            color: #666;
+        .hero-text p {
+            color: #d3def2;
             font-size: 16px;
+        }
+        
+        .hero-illustration {
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .hero-illustration::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.4);
+        }
+        
+        .hero-illustration img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        
+        .hero-eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            color: #a8c1f8;
+            margin-bottom: 6px;
+        }
+        
+        .hero-highlights {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+        
+        .hero-highlights span {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 12px;
+        }
+        
+        .hero-actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .ai-template-btn {
+            border: none;
+            background: linear-gradient(135deg, #ff9a44, #ff3d54);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 20px rgba(255, 61, 84, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .ai-template-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 24px rgba(255, 61, 84, 0.45);
+        }
+        
+        .template-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 14, 34, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        
+        .template-modal.active {
+            display: flex;
+        }
+        
+        .template-modal-content {
+            background: #ffffff;
+            width: min(1000px, 100%);
+            max-height: 90vh;
+            border-radius: 18px;
+            padding: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+        }
+        
+        .template-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .template-modal-header h3 {
+            margin: 0;
+            font-size: 24px;
+            color: #1f2b44;
+        }
+        
+        .template-modal-header p {
+            margin-top: 6px;
+            color: #5b6173;
+            font-size: 14px;
+        }
+        
+        .modal-close-btn {
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7c859f;
+        }
+        
+        .template-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        
+        .template-card {
+            border: 1px solid #eef0f7;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fafbff;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 8px 16px rgba(20, 40, 80, 0.12);
+        }
+        
+        .template-card h4 {
+            margin: 0;
+            font-size: 16px;
+            color: #1f2a44;
+        }
+        
+        .template-card p {
+            font-size: 13px;
+            color: #5a647c;
+            flex-grow: 1;
+        }
+        
+        .template-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .template-tags span {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fff;
+            font-size: 11px;
+            border: 1px solid #dde3ff;
+            color: #4c5a88;
+        }
+        
+        .template-card button {
+            margin-top: 8px;
+            border: none;
+            background: linear-gradient(135deg, #5468ff, #8f59ff);
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .template-card button:hover {
+            opacity: 0.9;
+        }
+        
+        .template-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #111c2f;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1100;
+        }
+        
+        .template-toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
         
         .form-section-title {
@@ -101,6 +346,157 @@
             min-height: 80px;
         }
         
+        .dynamic-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .dynamic-card {
+            border: 1px solid #e3e7ff;
+            background: #f9f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .dynamic-card h4 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #4a4a6a;
+        }
+        
+        .dynamic-card .inline-remove {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            border: none;
+            background: transparent;
+            color: #ff5c5c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .add-more-btn {
+            width: auto;
+            padding: 10px 18px;
+            background: #eef0ff;
+            color: #667eea;
+            border: 1px dashed #667eea;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: all 0.2s;
+        }
+        
+        .add-more-btn:hover {
+            background: #dfe3ff;
+        }
+        
+        .multi-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .multi-inputs .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .multi-inputs .input-row input {
+            flex: 1;
+        }
+        
+        .multi-inputs .input-row button {
+            border: none;
+            background: #ffecec;
+            color: #ff5c5c;
+            padding: 0 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .inline-fields {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .inline-fields .form-group {
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .grade-result {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #555;
+        }
+        
+        .grade-result span {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .suggestion-board {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .suggestion-chip {
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid #dcdcf5;
+            cursor: pointer;
+            font-size: 12px;
+            color: #4a4a6a;
+            transition: background 0.2s;
+        }
+        
+        .suggestion-chip:hover {
+            background: #eef0ff;
+        }
+        
+        .card-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+        
+        .project-card-preview,
+        .cert-card-preview {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fff;
+        }
+        
+        .project-card-preview img,
+        .cert-card-preview img {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .file-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .file-stack input[type="url"] {
+            padding: 12px;
+        }
+        
         .photo-upload {
             display: flex;
             align-items: center;
@@ -120,6 +516,25 @@
         }
         
         .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-preview {
+            width: 100%;
+            height: 140px;
+            border: 2px dashed #c6cbff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f7f8ff;
+            margin-top: 10px;
+        }
+        
+        .image-preview img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -346,6 +761,20 @@
                 font-size: 18px;
             }
             
+            .hero-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-highlights {
+                justify-content: center;
+            }
+            
+            .hero-illustration img {
+                width: 160px;
+                height: 160px;
+            }
+            
             .photo-upload {
                 flex-direction: column;
                 align-items: flex-start;
@@ -399,8 +828,37 @@
     <div id="formPage" class="page active">
         <div class="form-container">
             <div class="header">
-                <h1>📄 Resume Builder</h1>
-                <p>Fill in your information to create a professional resume</p>
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <div class="hero-eyebrow">Professional CV Studio</div>
+                        <h1>Design a standout resume in minutes</h1>
+                        <p>Capture your education, projects, and achievements in a clean, recruiter-ready layout tailored for modern professionals.</p>
+                        <div class="hero-highlights">
+                            <span>Dynamic Sections</span>
+                            <span>Visual Project Cards</span>
+                            <span>Instant Preview</span>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="ai-template-btn" onclick="openTemplateModal()">✨ AI Template Gallery</button>
+                        </div>
+                    </div>
+                    <div class="hero-illustration">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80" alt="Professional illustration">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="templateModal" class="template-modal" aria-hidden="true">
+                <div class="template-modal-content">
+                    <div class="template-modal-header">
+                        <div>
+                            <h3>AI-crafted resume templates</h3>
+                            <p>Pick a launchpad designed by our AI co-pilot. We’ll pre-fill your sections, and you can tweak anything you like.</p>
+                        </div>
+                        <button class="modal-close-btn" onclick="closeTemplateModal()" aria-label="Close template modal">×</button>
+                    </div>
+                    <div class="template-grid" id="templateGrid"></div>
+                </div>
             </div>
             
             <h2 class="form-section-title">Personal Information</h2>
@@ -454,146 +912,26 @@
             </div>
 
             <h2 class="form-section-title">Education</h2>
-            
-            <div class="form-group">
-                <label for="degree1">Degree 1 *</label>
-                <input type="text" id="degree1" placeholder="e.g., B.Tech. Computer Science (Data Science)">
-            </div>
-            
-            <div class="form-group">
-                <label for="university1">University & Details 1</label>
-                <input type="text" id="university1" placeholder="University | Year | CGPA">
-            </div>
-            
-            <div class="form-group">
-                <label for="degree2">Degree 2</label>
-                <input type="text" id="degree2" placeholder="e.g., Higher Secondary (Class XII)">
-            </div>
-            
-            <div class="form-group">
-                <label for="degree3">Degree 3</label>
-                <input type="text" id="degree3" placeholder="e.g., Secondary (Class X)">
-            </div>
+            <div class="dynamic-grid" id="educationList"></div>
+            <button type="button" class="add-more-btn" onclick="addEducation()">+ Add Degree</button>
 
             <h2 class="form-section-title">Technical Skills</h2>
-            
-            <div class="form-group">
-                <label for="languages">Languages</label>
-                <input type="text" id="languages" placeholder="e.g., Java, C, Python">
-            </div>
-            
-            <div class="form-group">
-                <label for="webTech">Web Technologies</label>
-                <input type="text" id="webTech" placeholder="e.g., HTML, CSS, JavaScript">
-            </div>
-            
-            <div class="form-group">
-                <label for="database">Database</label>
-                <input type="text" id="database" placeholder="e.g., MySQL, PostgreSQL">
-            </div>
-            
-            <div class="form-group">
-                <label for="tools">Tools & Platforms</label>
-                <input type="text" id="tools" placeholder="e.g., VS Code, Git, Docker">
-            </div>
-            
-            <div class="form-group">
-                <label for="os">Operating Systems</label>
-                <input type="text" id="os" placeholder="e.g., Windows, Linux, macOS">
-            </div>
+            <p style="color:#555; font-size:13px; margin-bottom:10px;">Tap a suggestion to auto-fill or add your own values per category.</p>
+            <div class="suggestion-board" id="skillSuggestionBoard"></div>
+            <div id="skillsContainer" class="dynamic-grid"></div>
 
             <h2 class="form-section-title">Projects</h2>
-            
-            <div class="form-group">
-                <label for="project1Title">Project 1 Title</label>
-                <input type="text" id="project1Title" placeholder="Project title">
-            </div>
-            
-            <div class="form-group">
-                <label for="project1Desc">Project 1 Description</label>
-                <textarea id="project1Desc" placeholder="Describe your project (one point per line, start with •)"></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="project2Title">Project 2 Title</label>
-                <input type="text" id="project2Title" placeholder="Project title">
-            </div>
-            
-            <div class="form-group">
-                <label for="project2Desc">Project 2 Description</label>
-                <textarea id="project2Desc" placeholder="Describe your project (one point per line, start with •)"></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="project3Title">Project 3 Title</label>
-                <input type="text" id="project3Title" placeholder="Project title">
-            </div>
-            
-            <div class="form-group">
-                <label for="project3Desc">Project 3 Description</label>
-                <textarea id="project3Desc" placeholder="Describe your project (one point per line, start with •)"></textarea>
-            </div>
+            <div id="projectsList" class="dynamic-grid"></div>
+            <button type="button" class="add-more-btn" onclick="addProject()">+ Add More Projects</button>
 
             <h2 class="form-section-title">Professional Experience</h2>
-            
-            <div class="form-group">
-                <label for="job1Title">Job Title 1</label>
-                <input type="text" id="job1Title" placeholder="e.g., Software Developer">
-            </div>
-            
-            <div class="form-group">
-                <label for="company1">Company 1</label>
-                <input type="text" id="company1" placeholder="Company name">
-            </div>
-            
-            <div class="form-group">
-                <label for="job1Desc">Job 1 Description</label>
-                <textarea id="job1Desc" placeholder="Describe your responsibilities (one point per line, start with •)"></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="job2Title">Job Title 2</label>
-                <input type="text" id="job2Title" placeholder="e.g., Intern">
-            </div>
-            
-            <div class="form-group">
-                <label for="company2">Company 2</label>
-                <input type="text" id="company2" placeholder="Company name">
-            </div>
-            
-            <div class="form-group">
-                <label for="job2Desc">Job 2 Description</label>
-                <textarea id="job2Desc" placeholder="Describe your responsibilities (one point per line, start with •)"></textarea>
-            </div>
+            <div id="experienceList" class="dynamic-grid"></div>
+            <datalist id="jobTitleOptions"></datalist>
+            <button type="button" class="add-more-btn" onclick="addExperience()">+ Add More Experience</button>
 
             <h2 class="form-section-title">Certifications</h2>
-            
-            <div class="form-group">
-                <label for="cert1">Certification 1</label>
-                <input type="text" id="cert1" placeholder="e.g., Java Programming – Coursera">
-            </div>
-            
-            <div class="form-group">
-                <label for="cert2">Certification 2</label>
-                <input type="text" id="cert2" placeholder="e.g., DBMS – NPTEL">
-            </div>
-            
-            <div class="form-group">
-                <label for="cert3">Certification 3</label>
-                <input type="text" id="cert3" placeholder="Add another certification">
-            </div>
-            
-            <div class="form-group">
-                <label for="cert4">Certification 4</label>
-                <input type="text" id="cert4" placeholder="Add another certification">
-            </div>
-
-            <h2 class="form-section-title">Soft Skills</h2>
-            
-            <div class="form-group">
-                <label for="softSkills">Soft Skills (separate with •)</label>
-                <input type="text" id="softSkills" placeholder="e.g., Communication • Teamwork • Problem-Solving">
-            </div>
+            <div id="certificationsList" class="dynamic-grid"></div>
+            <button type="button" class="add-more-btn" onclick="addCertification()">+ Add More Certifications</button>
             
             <button class="btn-primary" onclick="generateResume()">Generate Resume</button>
         </div>
@@ -649,18 +987,659 @@
                 <div id="certificationsContent"></div>
             </div>
             
-            <div class="section" id="softSkillsSection" style="display: none;">
-                <h2 class="section-title">SOFT SKILLS</h2>
-                <div id="softSkillsContent"></div>
-            </div>
-            
             <button class="btn-secondary" onclick="window.print()">Print / Save as PDF</button>
             <button class="btn-back" onclick="goBackToForm()">← Back to Edit</button>
         </div>
     </div>
     
+    <div id="templateToast" class="template-toast" role="status" aria-live="polite"></div>
+    
     <script>
         let uploadedPhotoData = null;
+        let educationCount = 0;
+        let projectCount = 0;
+        let experienceCount = 0;
+        let certificationCount = 0;
+        let templateToastTimer = null;
+
+        const educationOptions = [
+            'Matric',
+            'Post Matric',
+            'Graduate',
+            'Postgraduate',
+            'Diploma',
+            'Other'
+        ];
+
+        const boardOptions = [
+            'Central Board of Secondary Education (CBSE)',
+            'Council for the Indian School Certificate Examinations (ICSE/ISC)',
+            'National Institute of Open Schooling (NIOS)',
+            'Andhra Pradesh Board of Intermediate Education (BIEAP)',
+            'Assam Higher Secondary Education Council (AHSEC)',
+            'Bihar School Examination Board (BSEB)',
+            'Chhattisgarh Board of Secondary Education (CGBSE)',
+            'Goa Board of Secondary & Higher Secondary Education (GBSHSE)',
+            'Gujarat Secondary and Higher Secondary Education Board (GSEB)',
+            'Haryana Board of School Education (HBSE)',
+            'Himachal Pradesh Board of School Education (HPBOSE)',
+            'Jammu & Kashmir Board of School Education (JKBOSE)',
+            'Jharkhand Academic Council (JAC)',
+            'Karnataka School Examination and Assessment Board (KSEAB)',
+            'Kerala Directorate of Higher Secondary Education (DHSE)',
+            'Madhya Pradesh Board of Secondary Education (MPBSE)',
+            'Maharashtra State Board (MSBSHSE)',
+            'Manipur Council of Higher Secondary Education (COHSEM)',
+            'Meghalaya Board of School Education (MBOSE)',
+            'Mizoram Board of School Education (MBSE)',
+            'Nagaland Board of School Education (NBSE)',
+            'Odisha Council of Higher Secondary Education (CHSE)',
+            'Punjab School Education Board (PSEB)',
+            'Rajasthan Board of Secondary Education (RBSE)',
+            'Sikkim Board of Secondary Education (SBSE)',
+            'Tamil Nadu Directorate of Government Examinations (DGE)',
+            'Telangana State Board of Intermediate Education (TSBIE)',
+            'Tripura Board of Secondary Education (TBSE)',
+            'Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP)',
+            'Uttarakhand Board of School Education (UBSE)',
+            'West Bengal Council of Higher Secondary Education (WBCHSE)',
+            'International Baccalaureate (IB)',
+            'Cambridge Assessment International Education (CAIE)',
+            'Other'
+        ];
+
+        const skillCategories = [
+            {
+                id: 'languages',
+                label: 'Programming Languages',
+                placeholder: 'e.g., JavaScript, Python',
+                suggestions: ['JavaScript', 'Python', 'C++', 'Go', 'Rust']
+            },
+            {
+                id: 'web',
+                label: 'Web Technologies',
+                placeholder: 'e.g., React, Node.js',
+                suggestions: ['React', 'Next.js', 'Node.js', 'Express', 'CSS3']
+            },
+            {
+                id: 'databases',
+                label: 'Databases',
+                placeholder: 'e.g., MySQL, MongoDB',
+                suggestions: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Firestore']
+            },
+            {
+                id: 'tools',
+                label: 'Tools & Platforms',
+                placeholder: 'e.g., Git, Docker',
+                suggestions: ['Git', 'Docker', 'Kubernetes', 'AWS', 'Jira']
+            }
+        ];
+
+        const jobTemplates = [
+            {
+                title: 'Software Engineer',
+                company: 'TechNova Labs',
+                description: [
+                    'Built modular web components used by multiple product teams.',
+                    'Shipped performance improvements that reduced page load by 30%.'
+                ]
+            },
+            {
+                title: 'Frontend Developer',
+                company: 'PixelCraft Studio',
+                description: [
+                    'Developed responsive interfaces with React and Tailwind.',
+                    'Led UI accessibility audits to meet WCAG AA guidelines.'
+                ]
+            },
+            {
+                title: 'Backend Engineer',
+                company: 'CloudForge Systems',
+                description: [
+                    'Designed RESTful APIs and optimized database queries.',
+                    'Instrumented monitoring and alerting for microservices.'
+                ]
+            },
+            {
+                title: 'Product Intern',
+                company: 'InnovateX',
+                description: [
+                    'Assisted with feature rollouts and wrote user documentation.',
+                    'Automated weekly reports with Python scripts.'
+                ]
+            }
+        ];
+
+        const aiTemplates = [
+            {
+                name: 'Full Stack Innovator',
+                summary: 'SaaS-focused layout covering end-to-end delivery, billing, and platform observability.',
+                tags: ['Full Stack', 'SaaS', 'Leadership'],
+                data: {
+                    personal: {
+                        name: 'Aarav Sharma',
+                        address: 'Bengaluru, Karnataka',
+                        phone: '+91-9876543210',
+                        email: 'aarav.sharma@example.com',
+                        linkedin: 'linkedin.com/in/aaravsharma',
+                        github: 'github.com/aarav-dev'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'NIT Trichy', board: 'Central Board of Secondary Education (CBSE)', year: '2021', gradeType: 'gpa', gpaValue: '8.8' },
+                        { level: 'Post Matric', institute: 'Kendriya Vidyalaya', board: 'Central Board of Secondary Education (CBSE)', year: '2017', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '462' }
+                    ],
+                    skills: {
+                        languages: ['TypeScript', 'Python', 'Go'],
+                        web: ['React', 'Next.js', 'Node.js', 'GraphQL'],
+                        databases: ['PostgreSQL', 'MongoDB'],
+                        tools: ['Docker', 'Kubernetes', 'AWS', 'GitHub Actions']
+                    },
+                    projects: [
+                        { title: 'Unified Analytics Platform', url: 'https://example.com/analytics', description: '• Designed event-driven data mesh for subscription metrics\n• Automated SOC2 dashboards reducing audit time by 40%' }
+                    ],
+                    experience: [
+                        { title: 'Senior Full Stack Engineer', company: 'Aurora Softworks', description: '• Led billing squad serving 1M accounts with zero-downtime releases\n• Mentored 6 engineers and improved deployment cadence to weekly' }
+                    ],
+                    certifications: [
+                        { title: 'AWS Certified Solutions Architect – Associate', details: 'Amazon Web Services', year: '2022' }
+                    ]
+                }
+            },
+            {
+                name: 'AI Research Analyst',
+                summary: 'Highlights experimentation, model governance, and insight storytelling.',
+                tags: ['AI', 'Research', 'NLP'],
+                data: {
+                    personal: {
+                        name: 'Diya Mehta',
+                        address: 'Pune, Maharashtra',
+                        phone: '+91-9988776655',
+                        email: 'diya.mehta@example.com',
+                        linkedin: 'linkedin.com/in/diyamehta',
+                        github: 'github.com/diyalabs'
+                    },
+                    education: [
+                        { level: 'Postgraduate', institute: 'IISc Bengaluru', board: 'Other', year: '2022', gradeType: 'gpa', gpaValue: '9.2' },
+                        { level: 'Graduate', institute: 'Delhi University', board: 'Central Board of Secondary Education (CBSE)', year: '2020', gradeType: 'gpa', gpaValue: '8.5' }
+                    ],
+                    skills: {
+                        languages: ['Python', 'R', 'Julia'],
+                        web: ['TensorFlow.js', 'FastAPI'],
+                        databases: ['BigQuery', 'Snowflake'],
+                        tools: ['TensorFlow', 'PyTorch', 'Weights & Biases', 'MLflow']
+                    },
+                    projects: [
+                        { title: 'Responsible LLM Benchmarking', url: '', description: '• Built fairness evaluation harness across Hindi + English datasets\n• Published guardrail metrics improving policy coverage by 27%' }
+                    ],
+                    experience: [
+                        { title: 'AI Research Analyst', company: 'Veritas Labs', description: '• Prototyped retrieval-augmented pipelines for regulatory teams\n• Authored internal playbook on evaluating hallucination rates' }
+                    ],
+                    certifications: [
+                        { title: 'TensorFlow Developer Certificate', details: 'Google', year: '2023' }
+                    ]
+                }
+            },
+            {
+                name: 'Product Design Lead',
+                summary: 'UX-heavy template for storytelling, design systems, and collaborative delivery.',
+                tags: ['UX', 'Design Systems', 'Leadership'],
+                data: {
+                    personal: {
+                        name: 'Kabir Malhotra',
+                        address: 'Gurugram, Haryana',
+                        phone: '+91-9000123456',
+                        email: 'kabir.malhotra@example.com',
+                        linkedin: 'linkedin.com/in/kabirmalhotra',
+                        github: 'github.com/kabir-ui'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'MIT Institute of Design', board: 'Other', year: '2019', gradeType: 'gpa', gpaValue: '8.3' },
+                        { level: 'Post Matric', institute: 'Tagore International School', board: 'Central Board of Secondary Education (CBSE)', year: '2015', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '455' }
+                    ],
+                    skills: {
+                        languages: ['HTML', 'CSS', 'JavaScript'],
+                        web: ['Figma', 'Storybook', 'Svelte'],
+                        databases: ['Firebase'],
+                        tools: ['Framer', 'Zeplin', 'Notion', 'Maze']
+                    },
+                    projects: [
+                        { title: 'Design System Polaris', url: '', description: '• Shipped token pipeline syncing React Native + Web within 6 weeks\n• Authored accessibility checklist used across 12 squads' }
+                    ],
+                    experience: [
+                        { title: 'Product Design Lead', company: 'Latitude Digital', description: '• Directed cross-platform redesign increasing activation by 18%\n• Facilitated research sprints covering 40 enterprise customers' }
+                    ],
+                    certifications: [
+                        { title: 'Google UX Design Professional', details: 'Coursera', year: '2021' }
+                    ]
+                }
+            },
+            {
+                name: 'Cybersecurity Specialist',
+                summary: 'For engineers focused on zero-trust, SOC operations, and threat hunting.',
+                tags: ['Security', 'Threat Hunting', 'Zero Trust'],
+                data: {
+                    personal: {
+                        name: 'Rhea Kapoor',
+                        address: 'Hyderabad, Telangana',
+                        phone: '+91-9812345678',
+                        email: 'rhea.kapoor@example.com',
+                        linkedin: 'linkedin.com/in/rheakapoor',
+                        github: 'github.com/rhea-sec'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'VIT Vellore', board: 'Central Board of Secondary Education (CBSE)', year: '2020', gradeType: 'gpa', gpaValue: '8.1' },
+                        { level: 'Post Matric', institute: 'DAV Public School', board: 'Central Board of Secondary Education (CBSE)', year: '2016', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '448' }
+                    ],
+                    skills: {
+                        languages: ['Python', 'Bash', 'PowerShell'],
+                        web: ['SIEM Dashboards', 'REST APIs'],
+                        databases: ['ElasticSearch'],
+                        tools: ['Splunk', 'CrowdStrike', 'Wireshark', 'Burp Suite']
+                    },
+                    projects: [
+                        { title: 'Zero Trust Pilot', url: '', description: '• Implemented device posture scoring reducing phishing incidents by 45%\n• Automated JIRA playbooks for SOC L1 triage' }
+                    ],
+                    experience: [
+                        { title: 'Security Analyst II', company: 'FortShield Cyber', description: '• Led purple-team simulations and curated threat intel briefs\n• Integrated MITRE ATT&CK mapping into executive dashboards' }
+                    ],
+                    certifications: [
+                        { title: 'Certified Ethical Hacker (CEH)', details: 'EC-Council', year: '2022' }
+                    ]
+                }
+            },
+            {
+                name: 'Cloud DevOps Engineer',
+                summary: 'Cloud-native template emphasising SRE metrics and IaC pipelines.',
+                tags: ['DevOps', 'SRE', 'Cloud'],
+                data: {
+                    personal: {
+                        name: 'Ishan Verma',
+                        address: 'Chennai, Tamil Nadu',
+                        phone: '+91-9123456780',
+                        email: 'ishan.verma@example.com',
+                        linkedin: 'linkedin.com/in/ishanverma',
+                        github: 'github.com/ishan-cloud'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'SRM University', board: 'Other', year: '2019', gradeType: 'gpa', gpaValue: '8.4' },
+                        { level: 'Post Matric', institute: 'Velammal Matriculation', board: 'Tamil Nadu Directorate of Government Examinations (DGE)', year: '2015', gradeType: 'percentage', totalMarks: '1200', obtainedMarks: '1085' }
+                    ],
+                    skills: {
+                        languages: ['Python', 'Go', 'Shell'],
+                        web: ['REST', 'gRPC'],
+                        databases: ['Redis', 'MySQL'],
+                        tools: ['Terraform', 'Helm', 'Prometheus', 'Azure DevOps']
+                    },
+                    projects: [
+                        { title: 'Multi-cloud Release Platform', url: '', description: '• Created progressive delivery with Argo Rollouts & feature flags\n• Cut MTTR by 32% using automated incident timelines' }
+                    ],
+                    experience: [
+                        { title: 'DevOps Engineer', company: 'NimbusOps', description: '• Managed 200+ microservices on EKS + AKS with IaC guardrails\n• Built cost-visibility dashboards saving $180K annually' }
+                    ],
+                    certifications: [
+                        { title: 'HashiCorp Certified: Terraform Associate', details: 'HashiCorp', year: '2023' }
+                    ]
+                }
+            },
+            {
+                name: 'Mobile App Architect',
+                summary: 'Optimized for Flutter / React Native leaders focused on store quality.',
+                tags: ['Mobile', 'Architecture', 'Flutter'],
+                data: {
+                    personal: {
+                        name: 'Sanya Rao',
+                        address: 'Mumbai, Maharashtra',
+                        phone: '+91-9345678123',
+                        email: 'sanya.rao@example.com',
+                        linkedin: 'linkedin.com/in/sanyarao',
+                        github: 'github.com/sanya-mobile'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'BITS Pilani', board: 'Other', year: '2020', gradeType: 'gpa', gpaValue: '8.7' },
+                        { level: 'Post Matric', institute: 'Podar International School', board: 'Central Board of Secondary Education (CBSE)', year: '2016', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '470' }
+                    ],
+                    skills: {
+                        languages: ['Dart', 'JavaScript', 'Kotlin'],
+                        web: ['Flutter', 'React Native', 'Expo'],
+                        databases: ['Realm', 'SQLite'],
+                        tools: ['Firebase App Distribution', 'Bitrise', 'Sentry']
+                    },
+                    projects: [
+                        { title: 'Wellness Companion App', url: '', description: '• Architected plugin system enabling 20 partner integrations\n• Improved crash-free sessions from 94% to 99.4%' }
+                    ],
+                    experience: [
+                        { title: 'Lead Mobile Architect', company: 'PulseLabs', description: '• Oversaw dual-platform release cadence for 3M MAU product\n• Drove app-store optimization pushing rating to 4.8★' }
+                    ],
+                    certifications: [
+                        { title: 'Google Associate Android Developer', details: 'Google', year: '2021' }
+                    ]
+                }
+            },
+            {
+                name: 'Data Visualization Expert',
+                summary: 'Great for BI developers telling insight stories with product squads.',
+                tags: ['Data Viz', 'BI', 'Storytelling'],
+                data: {
+                    personal: {
+                        name: 'Tanvi Kulkarni',
+                        address: 'Pune, Maharashtra',
+                        phone: '+91-9786543210',
+                        email: 'tanvi.k@example.com',
+                        linkedin: 'linkedin.com/in/tanvikulkarni',
+                        github: 'github.com/tanvi-viz'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'Symbiosis Institute of Computer Studies', board: 'Other', year: '2019', gradeType: 'gpa', gpaValue: '8.2' },
+                        { level: 'Post Matric', institute: 'Bishop\'s School', board: 'Council for the Indian School Certificate Examinations (ICSE/ISC)', year: '2015', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '456' }
+                    ],
+                    skills: {
+                        languages: ['SQL', 'Python'],
+                        web: ['Tableau', 'Power BI', 'D3.js'],
+                        databases: ['Snowflake', 'Redshift'],
+                        tools: ['dbt', 'Superset', 'Airflow', 'Looker']
+                    },
+                    projects: [
+                        { title: 'Revenue Intelligence Hub', url: '', description: '• Modeled ARR cohorts with interactive explainers\n• Reduced dashboard load times from 12s to 3s' }
+                    ],
+                    experience: [
+                        { title: 'Senior Data Visualization Analyst', company: 'MetricPulse', description: '• Built KPI lakehouse powering exec scorecards\n• Trained 150+ users via storytelling workshops' }
+                    ],
+                    certifications: [
+                        { title: 'Tableau Certified Data Analyst', details: 'Tableau', year: '2022' }
+                    ]
+                }
+            },
+            {
+                name: 'Embedded Systems Engineer',
+                summary: 'Firmware-first resume with focus on hardware bring-up and reliability.',
+                tags: ['Embedded', 'IoT', 'Firmware'],
+                data: {
+                    personal: {
+                        name: 'Raghav Patel',
+                        address: 'Ahmedabad, Gujarat',
+                        phone: '+91-9654321870',
+                        email: 'raghav.patel@example.com',
+                        linkedin: 'linkedin.com/in/raghavpatel',
+                        github: 'github.com/raghav-embedded'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'DA-IICT', board: 'Other', year: '2018', gradeType: 'gpa', gpaValue: '8.0' },
+                        { level: 'Post Matric', institute: 'Delhi Public School', board: 'Central Board of Secondary Education (CBSE)', year: '2014', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '440' }
+                    ],
+                    skills: {
+                        languages: ['C', 'C++', 'Python'],
+                        web: ['MQTT', 'BLE', 'LoRaWAN'],
+                        databases: ['InfluxDB'],
+                        tools: ['FreeRTOS', 'KiCad', 'Logic Analyzer', 'JTAG']
+                    },
+                    projects: [
+                        { title: 'Smart Meter Firmware Suite', url: '', description: '• Developed OTA-safe bootloader with dual-bank strategy\n• Improved power efficiency by 18% via deep-sleep tuning' }
+                    ],
+                    experience: [
+                        { title: 'Embedded Systems Engineer', company: 'VoltEdge', description: '• Led board bring-up for ARM Cortex-M33 devices\n• Authored hardware diagnostics used across 40K units' }
+                    ],
+                    certifications: [
+                        { title: 'Embedded Linux Development', details: 'Linux Foundation', year: '2021' }
+                    ]
+                }
+            },
+            {
+                name: 'Digital Marketing Technologist',
+                summary: 'For growth technologists blending Martech, automation, and analytics.',
+                tags: ['Growth', 'Automation', 'MarTech'],
+                data: {
+                    personal: {
+                        name: 'Mira Singh',
+                        address: 'Noida, Uttar Pradesh',
+                        phone: '+91-9900112233',
+                        email: 'mira.singh@example.com',
+                        linkedin: 'linkedin.com/in/mirasingh',
+                        github: 'github.com/mira-ops'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'Amity University', board: 'Other', year: '2020', gradeType: 'gpa', gpaValue: '8.5' },
+                        { level: 'Post Matric', institute: 'Lotus Valley School', board: 'Central Board of Secondary Education (CBSE)', year: '2016', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '472' }
+                    ],
+                    skills: {
+                        languages: ['JavaScript', 'SQL'],
+                        web: ['HubSpot', 'Marketo', 'Segment'],
+                        databases: ['BigQuery'],
+                        tools: ['Zapier', 'Customer.io', 'Amplitude', 'GA4']
+                    },
+                    projects: [
+                        { title: 'Lifecycle Automation Fabric', url: '', description: '• Built journey orchestration reducing churn by 12%\n• Implemented cookie-less attribution with server-side tracking' }
+                    ],
+                    experience: [
+                        { title: 'Marketing Technology Manager', company: 'BrightMetric', description: '• Managed martech stack across 18 countries\n• Partnered with sales ops to surface intent scoring models' }
+                    ],
+                    certifications: [
+                        { title: 'Advanced Google Analytics', details: 'Google', year: '2021' }
+                    ]
+                }
+            },
+            {
+                name: 'Blockchain Strategist',
+                summary: 'Perfect for web3 leaders showcasing protocol design and token economics.',
+                tags: ['Blockchain', 'Web3', 'Strategy'],
+                data: {
+                    personal: {
+                        name: 'Advik Joshi',
+                        address: 'Bengaluru, Karnataka',
+                        phone: '+91-9011223344',
+                        email: 'advik.joshi@example.com',
+                        linkedin: 'linkedin.com/in/advikjoshi',
+                        github: 'github.com/advik-chain'
+                    },
+                    education: [
+                        { level: 'Postgraduate', institute: 'IIM Bangalore', board: 'Other', year: '2022', gradeType: 'gpa', gpaValue: '8.6' },
+                        { level: 'Graduate', institute: 'IIT Bombay', board: 'Other', year: '2020', gradeType: 'gpa', gpaValue: '8.9' }
+                    ],
+                    skills: {
+                        languages: ['Solidity', 'TypeScript', 'Rust'],
+                        web: ['Hardhat', 'Ethers.js', 'Substrate'],
+                        databases: ['IPFS', 'FaunaDB'],
+                        tools: ['Chainlink', 'The Graph', 'Metamask', 'Foundry']
+                    },
+                    projects: [
+                        { title: 'Carbon Credit Marketplace', url: '', description: '• Engineered proof-of-issuance contracts with on/off-chain bridges\n• Devised staking incentives raising validator participation to 92%' }
+                    ],
+                    experience: [
+                        { title: 'Blockchain Strategist', company: 'EcoLedger', description: '• Drove tokenomics and governance rollout for net-zero network\n• Hosted 8 community calls and authored transparency reports' }
+                    ],
+                    certifications: [
+                        { title: 'Certified Blockchain Expert', details: 'Blockchain Council', year: '2023' }
+                    ]
+                }
+            },
+            {
+                name: 'ML Ops Engineer',
+                summary: 'Showcases pipelines, observability, and continuous training setups.',
+                tags: ['MLOps', 'Pipelines', 'Observability'],
+                data: {
+                    personal: {
+                        name: 'Nikhil Srinivas',
+                        address: 'Chandigarh',
+                        phone: '+91-9234567810',
+                        email: 'nikhil.s@example.com',
+                        linkedin: 'linkedin.com/in/nikhilsrinivas',
+                        github: 'github.com/nikhil-mlops'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'Punjab Engineering College', board: 'Other', year: '2020', gradeType: 'gpa', gpaValue: '8.4' },
+                        { level: 'Post Matric', institute: 'St. John\'s High School', board: 'Council for the Indian School Certificate Examinations (ICSE/ISC)', year: '2016', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '460' }
+                    ],
+                    skills: {
+                        languages: ['Python', 'Scala'],
+                        web: ['Kubeflow', 'Vertex AI', 'Metaflow'],
+                        databases: ['Feature Store', 'Cassandra'],
+                        tools: ['Great Expectations', 'Feast', 'Sagemaker', 'Prometheus']
+                    },
+                    projects: [
+                        { title: 'Model Observability Fabric', url: '', description: '• Implemented drift detectors for underwriting models\n• Reduced training cost by 28% via spot-aware pipelines' }
+                    ],
+                    experience: [
+                        { title: 'ML Ops Engineer', company: 'FinSight', description: '• Built CI/CD templates for gradient boosting + transformer models\n• Published golden signals for model health to SRE dashboards' }
+                    ],
+                    certifications: [
+                        { title: 'Google Professional Machine Learning Engineer', details: 'Google Cloud', year: '2022' }
+                    ]
+                }
+            },
+            {
+                name: 'Frontend Experience Designer',
+                summary: 'For FE engineers focused on accessibility and motion systems.',
+                tags: ['Frontend', 'Accessibility', 'Motion'],
+                data: {
+                    personal: {
+                        name: 'Aisha Khan',
+                        address: 'Lucknow, Uttar Pradesh',
+                        phone: '+91-9787612345',
+                        email: 'aisha.khan@example.com',
+                        linkedin: 'linkedin.com/in/aishakhan',
+                        github: 'github.com/aisha-ux'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'IIIT Lucknow', board: 'Other', year: '2019', gradeType: 'gpa', gpaValue: '8.9' },
+                        { level: 'Post Matric', institute: 'City Montessori School', board: 'Council for the Indian School Certificate Examinations (ICSE/ISC)', year: '2015', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '480' }
+                    ],
+                    skills: {
+                        languages: ['TypeScript', 'CSS', 'HTML'],
+                        web: ['Vue', 'Nuxt', 'GSAP'],
+                        databases: ['Supabase'],
+                        tools: ['Lighthouse', 'Storybook', 'Chromatic', 'Jest']
+                    },
+                    projects: [
+                        { title: 'Design Token Playground', url: '', description: '• Built animation library with reduced-motion fallbacks\n• Improved Lighthouse accessibility score from 82 to 99' }
+                    ],
+                    experience: [
+                        { title: 'Senior Frontend Engineer', company: 'PixelSmith', description: '• Delivered component API used by 14 product pods\n• Drove inclusive design reviews with research + product teams' }
+                    ],
+                    certifications: [
+                        { title: 'Web Accessibility Specialist', details: 'IAAP', year: '2021' }
+                    ]
+                }
+            },
+            {
+                name: 'Game Development Producer',
+                summary: 'Game-focused resume blending engineering, art pipelines, and releases.',
+                tags: ['Gaming', 'Production', 'Unity'],
+                data: {
+                    personal: {
+                        name: 'Vikram Desai',
+                        address: 'Kochi, Kerala',
+                        phone: '+91-9765432180',
+                        email: 'vikram.desai@example.com',
+                        linkedin: 'linkedin.com/in/vikramdesai',
+                        github: 'github.com/vikram-game'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'Christ University', board: 'Other', year: '2018', gradeType: 'gpa', gpaValue: '8.0' },
+                        { level: 'Post Matric', institute: 'Chinmaya Vidyalaya', board: 'Central Board of Secondary Education (CBSE)', year: '2014', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '438' }
+                    ],
+                    skills: {
+                        languages: ['C#', 'C++', 'Lua'],
+                        web: ['Unity', 'Unreal Engine', 'Photon'],
+                        databases: ['PlayFab'],
+                        tools: ['Perforce', 'Jenkins', 'Blender', 'Jira']
+                    },
+                    projects: [
+                        { title: 'Co-op Adventure Title', url: '', description: '• Shipped live-ops tooling for 2 seasonal events\n• Coordinated art + engineering pipelines across 4 studios' }
+                    ],
+                    experience: [
+                        { title: 'Game Producer', company: 'Nebula Interactive', description: '• Managed roadmap for F2P console launch (Metacritic 84)\n• Instituted build health checks reducing downtime by 60%' }
+                    ],
+                    certifications: [
+                        { title: 'Scrum Master Certified (SMC)', details: 'SCRUMstudy', year: '2020' }
+                    ]
+                }
+            },
+            {
+                name: 'Healthcare IT Consultant',
+                summary: 'Focuses on clinical data, compliance, and interoperability work.',
+                tags: ['Healthcare', 'Compliance', 'Interoperability'],
+                data: {
+                    personal: {
+                        name: 'Pooja Nair',
+                        address: 'Thiruvananthapuram, Kerala',
+                        phone: '+91-9654781230',
+                        email: 'pooja.nair@example.com',
+                        linkedin: 'linkedin.com/in/poojanair',
+                        github: 'github.com/pooja-health'
+                    },
+                    education: [
+                        { level: 'Postgraduate', institute: 'TISS Mumbai', board: 'Other', year: '2021', gradeType: 'gpa', gpaValue: '8.7' },
+                        { level: 'Graduate', institute: 'College of Engineering Trivandrum', board: 'Other', year: '2019', gradeType: 'gpa', gpaValue: '8.4' }
+                    ],
+                    skills: {
+                        languages: ['SQL', 'Python'],
+                        web: ['FHIR', 'HL7', 'SMART on FHIR'],
+                        databases: ['PostgreSQL', 'Snowflake'],
+                        tools: ['Power BI', 'Azure Health Data Services', 'Confluence']
+                    },
+                    projects: [
+                        { title: 'Clinical Data Exchange Hub', url: '', description: '• Orchestrated FHIR gateway for 42 hospital partners\n• Enabled consent ledger complying with NDHM guidelines' }
+                    ],
+                    experience: [
+                        { title: 'Healthcare IT Consultant', company: 'NovaCare Solutions', description: '• Delivered EMR interoperability roadmap for 12-state rollout\n• Ran compliance readiness workshops for 150 clinicians' }
+                    ],
+                    certifications: [
+                        { title: 'Certified Health Data Analyst (CHDA)', details: 'AHIMA', year: '2023' }
+                    ]
+                }
+            },
+            {
+                name: 'GreenTech Solutions Engineer',
+                summary: 'Showcases sustainability analytics, IoT telemetry, and ESG programs.',
+                tags: ['Sustainability', 'IoT', 'Analytics'],
+                data: {
+                    personal: {
+                        name: 'Devika Menon',
+                        address: 'Jaipur, Rajasthan',
+                        phone: '+91-9876012345',
+                        email: 'devika.menon@example.com',
+                        linkedin: 'linkedin.com/in/devikamenon',
+                        github: 'github.com/devika-greentech'
+                    },
+                    education: [
+                        { level: 'Graduate', institute: 'BITS Goa', board: 'Other', year: '2020', gradeType: 'gpa', gpaValue: '8.5' },
+                        { level: 'Post Matric', institute: 'Maharani Gayatri Devi Girls\' School', board: 'Central Board of Secondary Education (CBSE)', year: '2016', gradeType: 'percentage', totalMarks: '500', obtainedMarks: '468' }
+                    ],
+                    skills: {
+                        languages: ['Python', 'JavaScript'],
+                        web: ['Node-RED', 'FastAPI'],
+                        databases: ['TimescaleDB', 'Azure Data Explorer'],
+                        tools: ['Azure IoT Hub', 'Power Automate', 'PowerBI', 'Grafana']
+                    },
+                    projects: [
+                        { title: 'Smart Plant Monitoring Grid', url: '', description: '• Deployed sensor fusion for 120 industrial assets\n• Delivered ESG impact dashboard adopted by leadership' }
+                    ],
+                    experience: [
+                        { title: 'GreenTech Solutions Engineer', company: 'EcoVerse Labs', description: '• Partnered with utilities to scale predictive maintenance pilots\n• Negotiated data-sharing contracts with OEM vendors' }
+                    ],
+                    certifications: [
+                        { title: 'Microsoft Certified: Azure IoT Developer', details: 'Microsoft', year: '2022' }
+                    ]
+                }
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            addEducation();
+            initSkills();
+            addProject();
+            addExperience();
+            addCertification();
+            renderSkillSuggestionBoard();
+            renderJobTitleOptions();
+            renderTemplateGrid();
+            setupTemplateModalDismiss();
+        });
+        
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeTemplateModal();
+            }
+        });
         
         function handlePhotoUpload(event) {
             const file = event.target.files[0];
@@ -673,24 +1652,622 @@
                 reader.readAsDataURL(file);
             }
         }
+
+        function addEducation(data = {}) {
+            const container = document.getElementById('educationList');
+            const index = ++educationCount;
+            const card = document.createElement('div');
+            card.className = 'dynamic-card education-card';
+            card.dataset.index = index;
+            card.innerHTML = `
+                <h4>Degree ${index}</h4>
+                <button type="button" class="inline-remove" onclick="removeCard(this, 'educationList')">×</button>
+                <div class="form-group">
+                    <label>Education Level</label>
+                    <select class="education-level">
+                        ${educationOptions.map(option => `<option value="${option}">${option === 'Other' ? 'Other (Custom)' : option}</option>`).join('')}
+                    </select>
+                    <input type="text" class="custom-degree" placeholder="Enter custom degree" style="display:none; margin-top:10px;">
+                </div>
+                <div class="form-group">
+                    <label>Institute</label>
+                    <input type="text" class="education-institute" placeholder="Institute / Board name">
+                </div>
+                <div class="form-group">
+                    <label>Board</label>
+                    <select class="education-board">
+                        <option value="" selected>Select board</option>
+                        ${boardOptions.map(option => `<option value="${option}">${option === 'Other' ? 'Other (Custom)' : option}</option>`).join('')}
+                    </select>
+                    <input type="text" class="education-board-custom" placeholder="Enter custom board" style="display:none; margin-top:10px;">
+                </div>
+                <div class="inline-fields">
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="text" class="education-year" placeholder="e.g., 2023">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade Type</label>
+                        <select class="grade-type">
+                            <option value="percentage" selected>Percentage</option>
+                            <option value="gpa">GPA / CGPA</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grade-percentage-group">
+                    <div class="inline-fields">
+                        <div class="form-group">
+                            <label>Total Marks</label>
+                            <input type="number" class="total-marks" min="0" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label>Obtained Marks</label>
+                            <input type="number" class="obtained-marks" min="0" placeholder="e.g., 450">
+                        </div>
+                    </div>
+                    <div class="grade-result">Calculated: <span class="percentage-result">--</span></div>
+                </div>
+                <div class="grade-gpa-group" style="display:none;">
+                    <div class="form-group">
+                        <label>GPA / CGPA</label>
+                        <input type="number" class="gpa-value" step="0.01" min="0" placeholder="e.g., 8.4 out of 10">
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+            const select = card.querySelector('.education-level');
+            select.addEventListener('change', function() { toggleCustomDegree(this); });
+            if (data.level) {
+                if (educationOptions.includes(data.level)) {
+                    select.value = data.level;
+                } else {
+                    select.value = 'Other';
+                    const customInput = card.querySelector('.custom-degree');
+                    customInput.style.display = 'block';
+                    customInput.value = data.level;
+                }
+            }
+            if (data.institute) {
+                card.querySelector('.education-institute').value = data.institute;
+            } else if (data.details) {
+                card.querySelector('.education-institute').value = data.details;
+            }
+            if (data.year) {
+                card.querySelector('.education-year').value = data.year;
+            }
+            toggleCustomDegree(select);
+            const boardSelect = card.querySelector('.education-board');
+            boardSelect.addEventListener('change', function() { toggleCustomBoard(this); });
+            if (data.board) {
+                if (boardOptions.includes(data.board)) {
+                    boardSelect.value = data.board;
+                } else {
+                    boardSelect.value = 'Other';
+                    const customBoard = card.querySelector('.education-board-custom');
+                    customBoard.style.display = 'block';
+                    customBoard.value = data.board;
+                }
+            }
+            toggleCustomBoard(boardSelect);
+            initializeGradeControls(card, data.gradeType);
+            if (data.gradeType === 'gpa' && data.gpaValue) {
+                const gpaInput = card.querySelector('.gpa-value');
+                if (gpaInput) gpaInput.value = data.gpaValue;
+            }
+            if (data.gradeType === 'percentage') {
+                if (data.totalMarks) {
+                    const totalInput = card.querySelector('.total-marks');
+                    if (totalInput) totalInput.value = data.totalMarks;
+                }
+                if (data.obtainedMarks) {
+                    const obtainedInput = card.querySelector('.obtained-marks');
+                    if (obtainedInput) obtainedInput.value = data.obtainedMarks;
+                }
+                updatePercentagePreview(card);
+            }
+            updateRemoveButtons('educationList');
+        }
+
+        function toggleCustomDegree(selectEl) {
+            const customInput = selectEl.parentElement.querySelector('.custom-degree');
+            if (!customInput) return;
+            if (selectEl.value === 'Other') {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+                customInput.value = '';
+            }
+        }
+
+        function toggleCustomBoard(selectEl) {
+            if (!selectEl) return;
+            const customInput = selectEl.parentElement.querySelector('.education-board-custom');
+            if (!customInput) return;
+            if (selectEl.value === 'Other') {
+                customInput.style.display = 'block';
+            } else {
+                customInput.style.display = 'none';
+                customInput.value = '';
+            }
+        }
+        
+        function resetEducationSection(entries = []) {
+            const container = document.getElementById('educationList');
+            if (!container) return;
+            container.innerHTML = '';
+            educationCount = 0;
+            if (!entries.length) {
+                addEducation();
+                return;
+            }
+            entries.forEach(entry => addEducation(entry));
+        }
+        
+        function populateSkills(skillData = {}) {
+            initSkills();
+            skillCategories.forEach(category => {
+                const values = skillData[category.id] || [];
+                const container = document.getElementById(`${category.id}Inputs`);
+                if (!container) return;
+                container.innerHTML = '';
+                if (!values.length) {
+                    addSkillInput(category.id);
+                    return;
+                }
+                values.forEach(value => addSkillInput(category.id, value));
+            });
+        }
+        
+        function resetProjects(entries = []) {
+            const container = document.getElementById('projectsList');
+            if (!container) return;
+            container.innerHTML = '';
+            projectCount = 0;
+            if (!entries.length) {
+                addProject();
+                return;
+            }
+            entries.forEach(entry => addProject(entry));
+        }
+        
+        function resetExperience(entries = []) {
+            const container = document.getElementById('experienceList');
+            if (!container) return;
+            container.innerHTML = '';
+            experienceCount = 0;
+            if (!entries.length) {
+                addExperience();
+                return;
+            }
+            entries.forEach(entry => addExperience(entry));
+        }
+        
+        function resetCertifications(entries = []) {
+            const container = document.getElementById('certificationsList');
+            if (!container) return;
+            container.innerHTML = '';
+            certificationCount = 0;
+            if (!entries.length) {
+                addCertification();
+                return;
+            }
+            entries.forEach(entry => addCertification(entry));
+        }
+        
+        function renderTemplateGrid() {
+            const grid = document.getElementById('templateGrid');
+            if (!grid) return;
+            grid.innerHTML = aiTemplates.map((template, index) => {
+                const tags = (template.tags || []).map(tag => `<span>${tag}</span>`).join('');
+                return `
+                    <div class="template-card">
+                        <h4>${template.name}</h4>
+                        <p>${template.summary || ''}</p>
+                        <div class="template-tags">${tags}</div>
+                        <button type="button" onclick="applyTemplate(${index})">Use Template</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function openTemplateModal() {
+            const modal = document.getElementById('templateModal');
+            if (!modal) return;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        
+        function closeTemplateModal() {
+            const modal = document.getElementById('templateModal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+        
+        function setupTemplateModalDismiss() {
+            const modal = document.getElementById('templateModal');
+            if (!modal) return;
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeTemplateModal();
+                }
+            });
+        }
+        
+        function applyTemplate(index) {
+            const template = aiTemplates[index];
+            if (!template) return;
+            const personal = template.data?.personal || {};
+            setInputValue('name', personal.name || '');
+            setInputValue('fatherName', personal.fatherName || '');
+            setInputValue('address', personal.address || '');
+            setInputValue('phone', personal.phone || '');
+            setInputValue('email', personal.email || '');
+            setInputValue('linkedin', personal.linkedin || '');
+            setInputValue('github', personal.github || '');
+            
+            resetEducationSection(template.data?.education || []);
+            populateSkills(template.data?.skills || {});
+            resetProjects(template.data?.projects || []);
+            resetExperience(template.data?.experience || []);
+            resetCertifications(template.data?.certifications || []);
+            
+            closeTemplateModal();
+            showTemplateToast(`Applied “${template.name}” template. Customize away!`);
+        }
+        
+        function setInputValue(id, value) {
+            const node = document.getElementById(id);
+            if (!node) return;
+            node.value = value || '';
+        }
+        
+        function showTemplateToast(message) {
+            const toast = document.getElementById('templateToast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(templateToastTimer);
+            templateToastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function initializeGradeControls(card, presetType = 'percentage') {
+            const gradeTypeSelect = card.querySelector('.grade-type');
+            if (gradeTypeSelect) {
+                if (presetType) {
+                    gradeTypeSelect.value = presetType;
+                }
+                gradeTypeSelect.addEventListener('change', () => updateGradeVisibility(card));
+            }
+            const marksInputs = card.querySelectorAll('.total-marks, .obtained-marks');
+            marksInputs.forEach(input => input.addEventListener('input', () => updatePercentagePreview(card)));
+            updateGradeVisibility(card);
+            updatePercentagePreview(card);
+        }
+
+        function updateGradeVisibility(card) {
+            const gradeType = card.querySelector('.grade-type')?.value || 'percentage';
+            const percentageGroup = card.querySelector('.grade-percentage-group');
+            const gpaGroup = card.querySelector('.grade-gpa-group');
+            if (percentageGroup) {
+                percentageGroup.style.display = gradeType === 'percentage' ? 'block' : 'none';
+            }
+            if (gpaGroup) {
+                gpaGroup.style.display = gradeType === 'gpa' ? 'block' : 'none';
+            }
+        }
+
+        function computePercentageData(card) {
+            const totalInput = card.querySelector('.total-marks');
+            const obtainedInput = card.querySelector('.obtained-marks');
+            const total = parseFloat(totalInput?.value);
+            const obtained = parseFloat(obtainedInput?.value);
+            if (!isNaN(total) && total > 0 && !isNaN(obtained)) {
+                const percentage = (obtained / total) * 100;
+                return {
+                    percentage,
+                    obtainedValue: obtainedInput?.value.trim() || '',
+                    totalValue: totalInput?.value.trim() || ''
+                };
+            }
+            return {
+                percentage: null,
+                obtainedValue: obtainedInput?.value.trim() || '',
+                totalValue: totalInput?.value.trim() || ''
+            };
+        }
+
+        function updatePercentagePreview(card) {
+            const display = card.querySelector('.percentage-result');
+            if (!display) return;
+            const { percentage } = computePercentageData(card);
+            display.textContent = percentage !== null ? `${percentage.toFixed(2)}%` : '--';
+        }
+
+
+        function removeCard(button, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container || container.children.length <= 1) {
+                return;
+            }
+            const card = button.closest('.dynamic-card');
+            if (card) {
+                container.removeChild(card);
+                updateRemoveButtons(containerId);
+            }
+        }
+
+        function updateRemoveButtons(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const show = container.children.length > 1;
+            container.querySelectorAll('.inline-remove').forEach(btn => {
+                btn.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        function initSkills() {
+            const wrapper = document.getElementById('skillsContainer');
+            wrapper.innerHTML = '';
+            skillCategories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'dynamic-card skill-card';
+                card.dataset.category = category.id;
+                card.innerHTML = `
+                    <h4>${category.label}</h4>
+                    <div class="multi-inputs" id="${category.id}Inputs"></div>
+                    <button type="button" class="add-more-btn" onclick="addSkillInput('${category.id}')">+ Add More</button>
+                `;
+                wrapper.appendChild(card);
+                addSkillInput(category.id);
+            });
+        }
+
+        function addSkillInput(categoryId, value = '') {
+            const container = document.getElementById(`${categoryId}Inputs`);
+            if (!container) return;
+            const category = skillCategories.find(cat => cat.id === categoryId);
+            const row = document.createElement('div');
+            row.className = 'input-row';
+            row.innerHTML = `
+                <input type="text" data-skill-input="${categoryId}" placeholder="${category ? category.placeholder : 'Add skill'}" value="${value}">
+                <button type="button" onclick="removeSkillRow(this)">×</button>
+            `;
+            container.appendChild(row);
+            updateSkillRemoveButtons(categoryId);
+        }
+
+        function removeSkillRow(button) {
+            const container = button.closest('.multi-inputs');
+            if (container && container.children.length > 1) {
+                container.removeChild(button.parentElement);
+                const categoryId = container.id.replace('Inputs', '');
+                updateSkillRemoveButtons(categoryId);
+            }
+        }
+
+        function updateSkillRemoveButtons(categoryId) {
+            const container = document.getElementById(`${categoryId}Inputs`);
+            if (!container) return;
+            const show = container.children.length > 1;
+            container.querySelectorAll('.input-row button').forEach(btn => {
+                btn.style.visibility = show ? 'visible' : 'hidden';
+            });
+        }
+
+        function renderSkillSuggestionBoard() {
+            const board = document.getElementById('skillSuggestionBoard');
+            if (!board) return;
+            board.innerHTML = '';
+            skillCategories.forEach(category => {
+                category.suggestions.forEach(value => {
+                    const chip = document.createElement('span');
+                    chip.className = 'suggestion-chip';
+                    chip.dataset.category = category.id;
+                    chip.dataset.value = value;
+                    chip.textContent = value;
+                    board.appendChild(chip);
+                });
+            });
+            if (!board.dataset.bound) {
+                board.addEventListener('click', (event) => {
+                    const chip = event.target.closest('.suggestion-chip');
+                    if (chip) {
+                        handleSkillSuggestion(chip.dataset.category, chip.dataset.value);
+                    }
+                });
+                board.dataset.bound = 'true';
+            }
+        }
+
+        function handleSkillSuggestion(categoryId, value) {
+            const inputs = document.querySelectorAll(`input[data-skill-input="${categoryId}"]`);
+            for (const input of inputs) {
+                if (!input.value.trim()) {
+                    input.value = value;
+                    return;
+                }
+            }
+            addSkillInput(categoryId, value);
+        }
+
+        function addProject(data = {}) {
+            const container = document.getElementById('projectsList');
+            const index = ++projectCount;
+            const card = document.createElement('div');
+            card.className = 'dynamic-card project-card';
+            card.dataset.index = index;
+            card.dataset.image = data.image || '';
+            card.innerHTML = `
+                <h4>Project ${index}</h4>
+                <button type="button" class="inline-remove" onclick="removeCard(this, 'projectsList')">×</button>
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" class="project-title" placeholder="Project title" value="${data.title || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Project URL (optional)</label>
+                    <input type="url" class="project-url" placeholder="https://example.com" value="${data.url || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="project-desc" placeholder="Describe your project (one bullet per line)">${data.description || ''}</textarea>
+                </div>
+                <div class="form-group file-stack">
+                    <label>Cover Image (optional)</label>
+                    <input type="file" accept="image/*" onchange="handleProjectImageUpload(${index}, event)">
+                    <div class="image-preview" id="projectImagePreview${index}">
+                        ${data.image ? `<img src="${data.image}" alt="Project image">` : '<span style="color:#999; font-size:12px;">No image selected</span>'}
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+            updateRemoveButtons('projectsList');
+        }
+
+        function handleProjectImageUpload(index, event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById(`projectImagePreview${index}`);
+            const card = document.querySelector(`.project-card[data-index="${index}"]`);
+            if (!preview || !card) return;
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    card.dataset.image = e.target.result;
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Project image">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                card.dataset.image = '';
+                preview.innerHTML = '<span style="color:#999; font-size:12px;">No image selected</span>';
+            }
+        }
+
+        function addExperience(data = {}) {
+            const container = document.getElementById('experienceList');
+            const index = ++experienceCount;
+            const card = document.createElement('div');
+            card.className = 'dynamic-card experience-card';
+            card.dataset.index = index;
+            card.innerHTML = `
+                <h4>Experience ${index}</h4>
+                <button type="button" class="inline-remove" onclick="removeCard(this, 'experienceList')">×</button>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" class="job-title" list="jobTitleOptions" placeholder="Select or start typing" value="${data.title || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" class="company-name" placeholder="Company name" value="${data.company || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="experience-desc" placeholder="• Describe your impact (one bullet per line)">${data.description || ''}</textarea>
+                </div>
+            `;
+            container.appendChild(card);
+            const jobInput = card.querySelector('.job-title');
+            jobInput.addEventListener('change', () => applyJobTemplate(jobInput));
+            updateRemoveButtons('experienceList');
+        }
+
+        function renderJobTitleOptions() {
+            const datalist = document.getElementById('jobTitleOptions');
+            if (!datalist) return;
+            datalist.innerHTML = jobTemplates.map(job => `<option value="${job.title}"></option>`).join('');
+        }
+
+        function applyJobTemplate(inputEl) {
+            const template = jobTemplates.find(job => job.title === inputEl.value);
+            if (!template) return;
+            const card = inputEl.closest('.experience-card');
+            if (!card) return;
+            const companyInput = card.querySelector('.company-name');
+            const descInput = card.querySelector('.experience-desc');
+            if (companyInput && !companyInput.value.trim()) {
+                companyInput.value = template.company;
+            }
+            if (descInput && !descInput.value.trim()) {
+                descInput.value = template.description.join('\n');
+            }
+        }
+
+        function addCertification(data = {}) {
+            const container = document.getElementById('certificationsList');
+            const index = ++certificationCount;
+            const card = document.createElement('div');
+            card.className = 'dynamic-card certification-card';
+            card.dataset.index = index;
+            card.dataset.image = data.image || '';
+            card.innerHTML = `
+                <h4>Certification ${index}</h4>
+                <button type="button" class="inline-remove" onclick="removeCard(this, 'certificationsList')">×</button>
+                <div class="form-group">
+                    <label>Certification Title</label>
+                    <input type="text" class="cert-title" placeholder="e.g., AWS Solutions Architect" value="${data.title || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Issuer / Details</label>
+                    <input type="text" class="cert-details" placeholder="Platform | Year" value="${data.details || ''}">
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <input type="text" class="cert-year" placeholder="e.g., 2023" value="${data.year || ''}">
+                </div>
+                <div class="form-group file-stack">
+                    <label>Certificate Image (optional)</label>
+                    <input type="file" accept="image/*" onchange="handleCertificationImageUpload(${index}, event)">
+                    <div class="image-preview" id="certImagePreview${index}">
+                        ${data.image ? `<img src="${data.image}" alt="Certificate image">` : '<span style="color:#999; font-size:12px;">No image selected</span>'}
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+            updateRemoveButtons('certificationsList');
+        }
+
+        function handleCertificationImageUpload(index, event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById(`certImagePreview${index}`);
+            const card = document.querySelector(`.certification-card[data-index="${index}"]`);
+            if (!preview || !card) return;
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    card.dataset.image = e.target.result;
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Certificate image">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                card.dataset.image = '';
+                preview.innerHTML = '<span style="color:#999; font-size:12px;">No image selected</span>';
+            }
+        }
+
+        function formatUrl(url) {
+            if (!url) return '';
+            if (url.startsWith('http://') || url.startsWith('https://')) {
+                return url;
+            }
+            return 'https://' + url;
+        }
         
         function generateResume() {
-            // Get form values
-            const name = document.getElementById('name').value;
-            const fatherName = document.getElementById('fatherName').value;
-            const address = document.getElementById('address').value;
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
-            const linkedin = document.getElementById('linkedin').value;
-            const github = document.getElementById('github').value;
-            
-            // Validate required fields
+            const name = document.getElementById('name').value.trim();
+            const fatherName = document.getElementById('fatherName').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const linkedin = document.getElementById('linkedin').value.trim();
+            const github = document.getElementById('github').value.trim();
+
             if (!name || !phone || !email) {
                 alert('Please fill in all required fields (Name, Phone, Email)');
                 return;
             }
             
-            // Personal Information
             document.getElementById('previewName').innerHTML = '<strong>Name:</strong> ' + name;
             
             if (fatherName) {
@@ -705,7 +2282,7 @@
             document.getElementById('previewEmail').innerHTML = '<strong>Email:</strong> ' + email;
             
             if (linkedin) {
-                const linkedinUrl = linkedin.startsWith('http') ? linkedin : 'https://' + linkedin;
+                const linkedinUrl = formatUrl(linkedin);
                 document.getElementById('previewLinkedin').innerHTML = 'LinkedIn: <a href="' + linkedinUrl + '">' + linkedin + '</a>';
                 document.getElementById('previewLinkedin').style.display = 'inline';
             } else {
@@ -713,7 +2290,7 @@
             }
             
             if (github) {
-                const githubUrl = github.startsWith('http') ? github : 'https://' + github;
+                const githubUrl = formatUrl(github);
                 const separator = linkedin ? ' | ' : '';
                 document.getElementById('previewGithub').innerHTML = separator + 'GitHub: <a href="' + githubUrl + '">' + github + '</a>';
                 document.getElementById('previewGithub').style.display = 'inline';
@@ -728,102 +2305,149 @@
                 document.getElementById('resumePhoto').style.display = 'none';
             }
             
-            // Education
-            let educationHTML = '';
-            const degree1 = document.getElementById('degree1').value;
-            const university1 = document.getElementById('university1').value;
-            const degree2 = document.getElementById('degree2').value;
-            const degree3 = document.getElementById('degree3').value;
-            
-            if (degree1) {
-                educationHTML += '<div class="degree">' + degree1 + '</div>';
-                if (university1) educationHTML += '<div class="company">' + university1 + '</div>';
-            }
-            if (degree2) educationHTML += '<div class="degree" style="margin-top: 10px;">' + degree2 + '</div>';
-            if (degree3) educationHTML += '<div class="degree">' + degree3 + '</div>';
-            
+            const educationEntries = Array.from(document.querySelectorAll('.education-card')).map(card => {
+                const select = card.querySelector('.education-level');
+                const custom = card.querySelector('.custom-degree');
+                const institute = card.querySelector('.education-institute').value.trim();
+                const boardSelect = card.querySelector('.education-board');
+                const boardCustom = card.querySelector('.education-board-custom');
+                let boardValue = '';
+                if (boardSelect) {
+                    if (boardSelect.value === 'Other') {
+                        boardValue = boardCustom?.value.trim() || '';
+                    } else if (boardSelect.value && boardSelect.value !== '') {
+                        boardValue = boardSelect.value;
+                    }
+                }
+                const year = card.querySelector('.education-year').value.trim();
+                const gradeType = card.querySelector('.grade-type').value;
+                let resultText = '';
+                if (gradeType === 'percentage') {
+                    const { percentage, obtainedValue, totalValue } = computePercentageData(card);
+                    if (percentage !== null) {
+                        resultText = `${percentage.toFixed(2)}%`;
+                    }
+                    if (obtainedValue && totalValue) {
+                        resultText += resultText ? ` (${obtainedValue}/${totalValue})` : `${obtainedValue}/${totalValue}`;
+                    }
+                } else {
+                    const gpaValue = card.querySelector('.gpa-value').value.trim();
+                    if (gpaValue) {
+                        resultText = gpaValue;
+                    }
+                }
+                let level = select.value === 'Other' ? (custom.value.trim() || '') : select.value;
+                return {
+                    level,
+                    institute,
+                    board: boardValue,
+                    year,
+                    gradeType,
+                    resultText
+                };
+            }).filter(entry => entry.level);
+            const educationHTML = educationEntries.map(entry => {
+                let block = `<div class="degree">${entry.level}${entry.year ? ' • ' + entry.year : ''}</div>`;
+                if (entry.institute) {
+                    block += `<div class="company">${entry.institute}</div>`;
+                }
+                if (entry.board) {
+                    block += `<div class="description"><strong>Board:</strong> ${entry.board}</div>`;
+                }
+                if (entry.resultText) {
+                    const label = entry.gradeType === 'gpa' ? 'GPA' : 'Percentage';
+                    block += `<div class="description"><strong>${label}:</strong> ${entry.resultText}</div>`;
+                }
+                return block;
+            }).join('');
             document.getElementById('educationContent').innerHTML = educationHTML;
             document.getElementById('educationSection').style.display = educationHTML ? 'block' : 'none';
             
-            // Technical Skills
-            let skillsHTML = '';
-            const languages = document.getElementById('languages').value;
-            const webTech = document.getElementById('webTech').value;
-            const database = document.getElementById('database').value;
-            const tools = document.getElementById('tools').value;
-            const os = document.getElementById('os').value;
-            
-            if (languages) skillsHTML += '<div class="skills"><strong>Languages:</strong> ' + languages + '</div>';
-            if (webTech) skillsHTML += '<div class="skills"><strong>Web Technologies:</strong> ' + webTech + '</div>';
-            if (database) skillsHTML += '<div class="skills"><strong>Database:</strong> ' + database + '</div>';
-            if (tools) skillsHTML += '<div class="skills"><strong>Tools & Platforms:</strong> ' + tools + '</div>';
-            if (os) skillsHTML += '<div class="skills"><strong>Operating Systems:</strong> ' + os + '</div>';
-            
+            const skillsHTML = skillCategories.map(category => {
+                const values = Array.from(document.querySelectorAll(`input[data-skill-input="${category.id}"]`))
+                    .map(input => input.value.trim())
+                    .filter(Boolean);
+                if (!values.length) return '';
+                return `<div class="skills"><strong>${category.label}:</strong> ${values.join(', ')}</div>`;
+            }).filter(Boolean).join('');
             document.getElementById('skillsContent').innerHTML = skillsHTML;
             document.getElementById('skillsSection').style.display = skillsHTML ? 'block' : 'none';
             
-            // Projects
-            let projectsHTML = '';
-            for (let i = 1; i <= 3; i++) {
-                const title = document.getElementById('project' + i + 'Title').value;
-                const desc = document.getElementById('project' + i + 'Desc').value;
-                
-                if (title) {
-                    if (i > 1 && projectsHTML) projectsHTML += '<div style="margin-top: 12px;"></div>';
-                    projectsHTML += '<div class="job-title">' + title + '</div>';
-                    if (desc) {
-                        const lines = desc.split('\n').filter(line => line.trim());
-                        lines.forEach(line => {
-                            projectsHTML += '<div class="description">' + line + '</div>';
-                        });
-                    }
+            const projectEntries = Array.from(document.querySelectorAll('.project-card')).map(card => {
+                const title = card.querySelector('.project-title').value.trim();
+                const url = card.querySelector('.project-url').value.trim();
+                const description = card.querySelector('.project-desc').value.trim();
+                const image = card.dataset.image || '';
+                return {
+                    title,
+                    url: url ? formatUrl(url) : '',
+                    description: description ? description.split('\n').filter(line => line.trim()) : [],
+                    image
+                };
+            }).filter(entry => entry.title);
+            const projectsHTML = projectEntries.map(entry => {
+                let block = '<div class="project-card-preview">';
+                if (entry.image) {
+                    block += `<img src="${entry.image}" alt="${entry.title} image">`;
                 }
-            }
-            
+                block += `<div class="job-title">${entry.title}${entry.url ? ` • <a href="${entry.url}" target="_blank">${entry.url}</a>` : ''}</div>`;
+                entry.description.forEach(line => {
+                    block += `<div class="description">${line}</div>`;
+                });
+                block += '</div>';
+                return block;
+            }).join('');
             document.getElementById('projectsContent').innerHTML = projectsHTML;
             document.getElementById('projectsSection').style.display = projectsHTML ? 'block' : 'none';
             
-            // Professional Experience
-            let experienceHTML = '';
-            for (let i = 1; i <= 2; i++) {
-                const jobTitle = document.getElementById('job' + i + 'Title').value;
-                const company = document.getElementById('company' + i).value;
-                const jobDesc = document.getElementById('job' + i + 'Desc').value;
-                
-                if (jobTitle) {
-                    if (i > 1 && experienceHTML) experienceHTML += '<div style="margin-top: 12px;"></div>';
-                    experienceHTML += '<div class="job-title">' + jobTitle + '</div>';
-                    if (company) experienceHTML += '<div class="company">' + company + '</div>';
-                    if (jobDesc) {
-                        const lines = jobDesc.split('\n').filter(line => line.trim());
-                        lines.forEach(line => {
-                            experienceHTML += '<div class="description">' + line + '</div>';
-                        });
-                    }
+            const experienceEntries = Array.from(document.querySelectorAll('.experience-card')).map(card => {
+                const title = card.querySelector('.job-title').value.trim();
+                const company = card.querySelector('.company-name').value.trim();
+                const description = card.querySelector('.experience-desc').value.trim();
+                return {
+                    title,
+                    company,
+                    description: description ? description.split('\n').filter(line => line.trim()) : []
+                };
+            }).filter(entry => entry.title);
+            const experienceHTML = experienceEntries.map(entry => {
+                let block = '<div style="margin-bottom:12px;">';
+                block += `<div class="job-title">${entry.title}</div>`;
+                if (entry.company) {
+                    block += `<div class="company">${entry.company}</div>`;
                 }
-            }
-            
+                entry.description.forEach(line => {
+                    block += `<div class="description">${line}</div>`;
+                });
+                block += '</div>';
+                return block;
+            }).join('');
             document.getElementById('experienceContent').innerHTML = experienceHTML;
             document.getElementById('experienceSection').style.display = experienceHTML ? 'block' : 'none';
             
-            // Certifications
-            let certificationsHTML = '';
-            for (let i = 1; i <= 4; i++) {
-                const cert = document.getElementById('cert' + i).value;
-                if (cert) {
-                    certificationsHTML += '<div class="description">• <strong>' + cert + '</strong></div>';
+            const certEntries = Array.from(document.querySelectorAll('.certification-card')).map(card => {
+                const title = card.querySelector('.cert-title').value.trim();
+                const details = card.querySelector('.cert-details').value.trim();
+                const year = card.querySelector('.cert-year').value.trim();
+                const image = card.dataset.image || '';
+                return { title, details, year, image };
+            }).filter(entry => entry.title);
+            const certificationsHTML = certEntries.map(entry => {
+                let block = '<div class="cert-card-preview">';
+                if (entry.image) {
+                    block += `<img src="${entry.image}" alt="${entry.title} certificate">`;
                 }
-            }
-            
+                block += `<div class="job-title">${entry.title}</div>`;
+                if (entry.details || entry.year) {
+                    const meta = [entry.details, entry.year].filter(Boolean).join(' • ');
+                    block += `<div class="company">${meta}</div>`;
+                }
+                block += '</div>';
+                return block;
+            }).join('');
             document.getElementById('certificationsContent').innerHTML = certificationsHTML;
             document.getElementById('certificationsSection').style.display = certificationsHTML ? 'block' : 'none';
             
-            // Soft Skills
-            const softSkills = document.getElementById('softSkills').value;
-            document.getElementById('softSkillsContent').innerHTML = softSkills ? '<div class="skills">' + softSkills + '</div>' : '';
-            document.getElementById('softSkillsSection').style.display = softSkills ? 'block' : 'none';
-            
-            // Switch to preview page
             document.getElementById('formPage').classList.remove('active');
             document.getElementById('previewPage').classList.add('active');
             window.scrollTo(0, 0);
